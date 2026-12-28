@@ -62,8 +62,8 @@ Sem arquivo de música, entregue com o som ambiente e avise que a música pode s
 `modelos/abertura-ursinho/` traz um ursinho em PNG transparente e um cartão com título e nome que se abre em círculo e revela o primeiro vídeo. Só use texto na abertura se a pessoa pedir.
 
 1. Veja onde está o objeto principal no primeiro quadro do vídeo (fração da tela) e gere os quadros:
-   `node gerar.mjs PASTA 2 24 "nome=Fulano&x=.56&y=.40"` (Node 22+ e Chrome; variável `CHROME` para outro caminho).
+   `node gerar.mjs PASTA 2 24 "nome=Fulano&x=.55&y=.36&giro=12"` (Node 22+ e Chrome; variável `CHROME` para outro caminho).
 2. No primeiro trecho do plano use `"sobrepor": "PASTA/%04d.png"` e `"atraso": 2.6`, que segura o primeiro quadro enquanto o cartão cobre a tela. A `duracao` inclui o atraso.
-3. Confira a transição quadro a quadro: um quadro vazio aparece como piscada.
+3. `x`, `y` e `giro` levam o desenho até cobrir o objeto real, para a troca parecer uma transformação. Confira quadro a quadro: desalinhado vira fantasma, e quadro vazio vira piscada.
 
 Evite dois trechos seguidos do mesmo objeto com enquadramento parecido: parece um pulo, não um corte.

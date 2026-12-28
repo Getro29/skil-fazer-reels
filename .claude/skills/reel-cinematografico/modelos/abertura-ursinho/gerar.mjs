@@ -20,12 +20,12 @@ try {
   const n = Math.round(FIM * fps);
   for (let i = 0; i <= n; i++) {
     await cmd('Runtime.evaluate', { expression: `quadro(${i / fps});new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))`, awaitPromise: true });
-    // o Chrome as vezes devolve um quadro vazio: antes do fim da saida isso seria uma piscada, entao repete
-    let png; for (let k = 0; k < 8; k++) {
+    // o Chrome as vezes devolve um quadro vazio (piscada no video): exige duas capturas iguais e nao vazias
+    let png, antes; for (let k = 0; ; k++) {
       png = Buffer.from((await cmd('Page.captureScreenshot', { format: 'png' })).data, 'base64');
-      if (png.length > 60000 * escala || i / fps > 3.3) break;
-      if (k === 7) throw new Error(`quadro ${i} vazio`);
-      await dorme(150);
+      if (antes?.equals(png) && (png.length > 100000 * escala || i / fps > 3.2)) break;
+      if (k > 12) throw new Error(`quadro ${i} instavel ou vazio (${png.length} bytes)`);
+      antes = png;
     }
     writeFileSync(join(saida, String(i).padStart(4, '0') + '.png'), png);
   }

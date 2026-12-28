@@ -3,7 +3,7 @@
 @font-face{font-family:GV;src:url(great-vibes.woff2)}
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:transparent}
 #card,#urso{position:absolute;inset:0}
-#card{background:radial-gradient(circle at 50% 38%,#fffdf8 0,#f8f2e7 55%,#ece2d0 100%)}
+#card{mask:url(#m);background:radial-gradient(circle at 50% 38%,#fffdf8 0,#f8f2e7 55%,#ece2d0 100%)}
 .xadrez{position:absolute;left:0;right:0;height:150px;background-color:#fff;background-image:linear-gradient(90deg,#5f8fc980 50%,transparent 50%),linear-gradient(#5f8fc980 50%,transparent 50%);background-size:50px 50px}
 .xadrez::after{content:"";position:absolute;left:0;right:0;height:7px;background:#4f86bf}
 .topo{top:0}.topo::after{bottom:-7px}.base{bottom:0}.base::after{top:-7px}
@@ -12,6 +12,7 @@
 #urso img{position:absolute;width:760px;left:160px;top:225px;transform-origin:50% 62%}
 .b{position:absolute;width:118px}
 </style>
+<svg width="0" height="0" style="position:absolute"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect width="1080" height="1920" fill="#fff"/><circle id="furo" r="0" fill="#000"/></mask></defs></svg>
 <div id="card"><div class="xadrez topo"></div><div class="xadrez base"></div>
 <svg id="bal" width="1080" height="1920" style="position:absolute;inset:0"></svg>
 <div class="t" id="t1">Chá de Fraldas</div><div class="t" id="t2">Nome</div></div>
@@ -19,19 +20,19 @@
 <script>
 const q=new URLSearchParams(location.search);if(q.get('titulo'))t1.textContent=q.get('titulo');if(q.get('nome'))t2.textContent=q.get('nome');
 // destino do ursinho desenhado = onde esta o ursinho real no primeiro quadro do video (fracao da tela)
-const AX=+(q.get('x')||.37),AY=+(q.get('y')||.37);
+const AX=+(q.get('x')||.37),AY=+(q.get('y')||.37),GIRO=+(q.get('giro')||0);
 const B=[[105,470,'#8fbfe6',1],[955,420,'#8fbfe6',.95],[70,760,'#e8cda6',.75],[1000,735,'#e8cda6',.8],[985,1010,'#5f93cf',.6],[110,1040,'#5f93cf',.62]];
 bal.innerHTML='<defs><radialGradient id="br" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#1d4674" stop-opacity=".22"/></radialGradient></defs>'+B.map(b=>`<g><path d="M0 74q14 50-4 100t6 90" fill="none" stroke="#a58d6d" stroke-width="3"/><path d="M-9 82L0 66 9 82Z" fill="${b[2]}"/><ellipse rx="58" ry="70" fill="${b[2]}"/><ellipse rx="58" ry="70" fill="url(#br)"/></g>`).join('');
 const c=x=>Math.min(1,Math.max(0,x)),p=(t,a,b)=>c((t-a)/(b-a)),out=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,back=x=>1+2.2*(x-1)**3+1.2*(x-1)**2;
 const SAI=2.95,DUR=.75;
 window.quadro=t=>{
- const e=back(p(t,-.2,.55)),s=io(p(t,SAI,SAI+DUR));
- const dx=(AX-.5)*1080*s,dy=(AY-.366)*1920*s;
- u.style.transform=`translate(${dx}px,${dy+(1-e)*60}px) scale(${.72+.28*e}) rotate(${Math.sin(t*2.6)*1.6*(1-s)}deg)`;
- u.style.opacity=1-p(t,SAI+.22,SAI+.55);
+ const e=back(p(t,-.2,.55)),s=io(p(t,SAI,SAI+DUR)),m=io(p(t,SAI-.3,SAI+.3)); // o ursinho chega ao lugar do real antes de sumir
+ const dx=(AX-.5)*1080*m,dy=(AY-.366)*1920*m;
+ u.style.transform=`translate(${dx}px,${dy+(1-e)*60}px) scale(${.72+.28*e}) rotate(${Math.sin(t*2.6)*1.6*(1-m)+GIRO*m}deg)`;
+ u.style.opacity=1-p(t,SAI+.26,SAI+.5);
  for(const [el,a,b] of [[t1,.42,1.15],[t2,.84,1.7]]){const k=io(p(t,a,b))*112;el.style.webkitMaskImage=`linear-gradient(90deg,#000 ${k-12}%,transparent ${k}%)`}
  [...bal.querySelectorAll('g')].forEach((g,i)=>{const b=B[i],k=out(p(t,.1+i*.07,1+i*.07));g.setAttribute('transform',`translate(${b[0]+Math.sin(t*1.6+i)*8},${b[1]+(1-k)*260-t*12}) scale(${b[3]}) rotate(${Math.sin(t*1.8+i*2)*4})`);g.style.opacity=k});
- const r=s*2200;card.style.webkitMaskImage=`radial-gradient(circle at ${AX*100}% ${AY*100}%,rgba(0,0,0,${s?0:1}) ${r.toFixed(2)}px,#000 ${(r+70*s+1).toFixed(2)}px)`;
+ const r=s*2300;furo.setAttribute('r',Math.max(0,r));furo.setAttribute('cx',AX*1080);furo.setAttribute('cy',AY*1920);
 };
 quadro(0);window.pronto=Promise.all([document.fonts.load('100px GV'),u.decode()]);
 </script></html>

@@ -157,9 +157,21 @@ def main():
             f += f",fade=out:{max(0, n - fecha)}:{min(fecha, n)}"
         extra, graf = [], f"[0:v]{f}[v]"
         if c.get("sobrepor"):  # quadros PNG transparentes por cima (abertura animada)
-            extra = ["-framerate", fps, "-i", pasta / c["sobrepor"]]
-            graf = (f"[0:v]{f}[z];[1:v]scale={W}:{H}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuva420p[o];"
-                    "[z][o]overlay=eof_action=pass:format=yuv420,format=yuv420p[v]")
+            # converte antes para um formato unico: PNG opaco e transparente misturados fazem o ffmpeg perder um quadro
+            padrao = pasta / c["sobrepor"]
+            quadros = sorted(padrao.parent.glob("*.png"))
+            if not quadros:
+                erro(f"nao achei PNG em {padrao.parent}")
+            marca = hashlib.sha1(repr([W, H, fps, [(q.name, q.stat().st_mtime_ns) for q in quadros]]).encode()).hexdigest()[:12]
+            camada = trab / f"camada-{marca}.mkv"
+            if not camada.exists():
+                tmp = trab / "camada.mkv"
+                rodar(["-framerate", fps, "-i", padrao, "-vf",
+                       f"scale={W}:{H}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuva420p", "-c:v", "ffv1", tmp])
+                tmp.replace(camada)
+            extra = ["-i", camada]
+            graf = (f"[0:v]{f}[z];"
+                    "[z][1:v]overlay=eof_action=pass:format=yuv420,format=yuv420p[v]")
         peca([*entrada(c, c["_e"], n), *extra, "-filter_complex", graf, "-map", "[v]"], n)
         t = c["_t"]
         if t:
