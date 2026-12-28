@@ -58,7 +58,8 @@ def cadeia(c, info, ini, n, W, H, fps, plano):
     """Filtros que entregam os quadros [ini, ini+n) do trecho, já no formato final."""
     fx, fy = c.get("foco", [0.5, 0.5])
     k = c.get("cor", plano.get("cor", 0.6))
-    s = f"setpts=PTS/{c.get('velocidade', 1)},fps={fps}:start_time=0,tpad=stop_mode=clone:stop_duration=1,trim=end_frame={n},"
+    s = (f"setpts=PTS/{c.get('velocidade', 1)},fps={fps}:start_time=0,tpad=start_mode=clone:start_duration={c.get('atraso', 0)}"
+         f":stop_mode=clone:stop_duration=1,trim=end_frame={n},")
     if info["hdr"]:
         s += HDR
     if plano.get("limpeza", True):  # tira ruído leve e devolve nitidez, sem borrar movimento nem pele
@@ -99,7 +100,9 @@ def main():
             infos[c["arquivo"]] = ficha(pasta / c["arquivo"])
         info, vel = infos[c["arquivo"]], c.get("velocidade", 1)
         c["_n"] = round(c["duracao"] * fps)
-        if c["inicio"] + c["duracao"] * vel > info["duracao"] + 0.05:
+        if (c.get("atraso") or c.get("sobrepor")) and i:
+            erro("atraso e sobrepor so funcionam no primeiro trecho")
+        if c["inicio"] + (c["duracao"] - c.get("atraso", 0)) * vel > info["duracao"] + 0.05:
             erro(f"trecho {i + 1} ({c['arquivo']}) passa do fim do video ({info['duracao']}s)")
         if info["fps"] * vel < fps * 0.95 and vel < 1:
             print(f"aviso: trecho {i + 1} a {vel}x repete quadros ({info['fps']}fps); camera lenta lisa pede 60fps")
@@ -152,7 +155,12 @@ def main():
             f += f",fade=in:0:{min(abre, n)}"
         if i == len(cs) - 1 and fecha:
             f += f",fade=out:{max(0, n - fecha)}:{min(fecha, n)}"
-        peca([*entrada(c, c["_e"], n), "-filter_complex", f"[0:v]{f}[v]", "-map", "[v]"], n)
+        extra, graf = [], f"[0:v]{f}[v]"
+        if c.get("sobrepor"):  # quadros PNG transparentes por cima (abertura animada)
+            extra = ["-framerate", fps, "-i", pasta / c["sobrepor"]]
+            graf = (f"[0:v]{f}[z];[1:v]scale={W}:{H}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuva420p[o];"
+                    "[z][o]overlay=eof_action=pass:format=yuv420,format=yuv420p[v]")
+        peca([*entrada(c, c["_e"], n), *extra, "-filter_complex", graf, "-map", "[v]"], n)
         t = c["_t"]
         if t:
             d = cs[i + 1]

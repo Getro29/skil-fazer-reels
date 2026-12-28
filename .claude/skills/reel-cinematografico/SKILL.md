@@ -56,3 +56,14 @@ O rascunho 540p serve para conferir cortes. Para a pessoa julgar a imagem, gere 
 ## Música
 
 Sem arquivo de música, entregue com o som ambiente e avise que a música pode ser posta no próprio Instagram. Não baixe música protegida. Com arquivo, posicione os cortes nas batidas. Se a música começar no meio, use `"entrada": 1.5` (segundos) para ela surgir aos poucos.
+
+## Abertura animada (opcional)
+
+`modelos/abertura-ursinho/` traz um ursinho em PNG transparente e um cartão com título e nome que se abre em círculo e revela o primeiro vídeo. Só use texto na abertura se a pessoa pedir.
+
+1. Veja onde está o objeto principal no primeiro quadro do vídeo (fração da tela) e gere os quadros:
+   `node gerar.mjs PASTA 2 24 "nome=Fulano&x=.56&y=.40"` (Node 22+ e Chrome; variável `CHROME` para outro caminho).
+2. No primeiro trecho do plano use `"sobrepor": "PASTA/%04d.png"` e `"atraso": 2.6`, que segura o primeiro quadro enquanto o cartão cobre a tela. A `duracao` inclui o atraso.
+3. Confira a transição quadro a quadro: um quadro vazio aparece como piscada.
+
+Evite dois trechos seguidos do mesmo objeto com enquadramento parecido: parece um pulo, não um corte.
