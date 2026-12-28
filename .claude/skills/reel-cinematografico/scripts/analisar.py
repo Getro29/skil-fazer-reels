@@ -3,7 +3,7 @@
 
 uso: python analisar.py PASTA_DOS_VIDEOS PASTA_DE_SAIDA
 """
-import json, os, subprocess, sys
+import json, math, os, subprocess, sys
 from pathlib import Path
 
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
@@ -26,6 +26,7 @@ def ficha(arq):
         "fps": round(a / b, 2) if b else 0,
         "duracao": round(float(v.get("duration") or d["format"]["duration"]), 2),
         "hdr": v.get("color_transfer") in ("arib-std-b67", "smpte2084"),
+        "gravado": d["format"].get("tags", {}).get("creation_time", "")[:19],
         "audio": any(s["codec_type"] == "audio" for s in d["streams"]),
     }
 
@@ -39,12 +40,13 @@ def fonte():
 
 
 def folha(arq, info, saida):
-    """No máximo 36 quadros por vídeo, com o tempo (s) escrito em cada um."""
-    passo = max(0.5, info["duracao"] / 36)
+    """No máximo 24 quadros por vídeo, com o tempo (s) escrito em cada um."""
+    passo = max(0.75, info["duracao"] / 24)
+    linhas = max(1, math.ceil(info["duracao"] / passo / 8))
     lado = "-2:320" if info["altura"] > info["largura"] else "320:-2"
     vf = (f"fps=1/{passo}:round=down:start_time=0,scale={lado},"
           f"drawtext=text='%{{pts\\:flt}}'{fonte()}:x=4:y=4:fontsize=18:fontcolor=yellow:box=1:boxcolor=black,"
-          "tile=6x6:padding=3")
+          f"tile=8x{linhas}:padding=3")
     subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(arq), "-vf", vf, "-frames:v", "1", str(saida)], check=True)
 
 
@@ -60,7 +62,7 @@ def main():
             print(f"FALHOU {arq.name}: {e}")
             continue
         fichas.append(info)
-        print("{arquivo}: {largura}x{altura} {fps}fps {duracao}s hdr={hdr} audio={audio}".format(**info))
+        print("{arquivo}: {largura}x{altura} {fps}fps {duracao}s {gravado} hdr={hdr} audio={audio}".format(**info), flush=True)
     (destino / "fichas.json").write_text(json.dumps(fichas, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"{len(fichas)} videos, {sum(f['duracao'] for f in fichas):.0f}s de material")
 
