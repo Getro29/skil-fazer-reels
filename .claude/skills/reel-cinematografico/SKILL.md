@@ -1,0 +1,56 @@
+---
+name: reel-cinematografico
+description: Junta vários vídeos de um evento (chá de bebê, aniversário, casamento, viagem) em um único reel cinematográfico de até 2 minutos para Instagram, em 2K ou 4K, com cor de cinema, transições e sem legendas. Use quando pedirem reel, vídeo cinematográfico, "junta esses vídeos" ou edição de filmagens de evento.
+---
+
+# Reel cinematográfico
+
+Regras fixas do dono da skill:
+- Um vídeo só, de no máximo 2 minutos. Não é preciso usar todos os vídeos: fica o que é bom.
+- Saída em 2K ou 4K. Só sai menor se os originais já forem menores.
+- Sem legendas e sem texto na tela.
+
+## Passos
+
+1. **Analisar.** `python scripts/analisar.py PASTA SAIDA` gera `fichas.json` e uma folha de quadros por vídeo, com o tempo em segundos. Olhe todas as folhas.
+2. **Escolher.** Anote os melhores momentos de cada vídeo: gente emocionada, reações, detalhes (decoração, mesa, presentes, mãos), planos abertos do lugar. Descarte tremido, desfocado, dedo na lente e momentos constrangedores. Na dúvida sobre um trecho, extraia quadros mais próximos com ffmpeg.
+3. **Contar a história** e escrever o `plano.json`. Leia `referencias/ritmo-e-cor.md` antes.
+4. **Rascunho.** `python scripts/montar.py plano.json saida.mp4 --rascunho` (rápido, 540p). Tire uma folha de quadros do rascunho, confira cortes, rostos no enquadramento e pele, e mostre à pessoa.
+5. **Final** só depois da aprovação do rascunho: o mesmo comando sem `--rascunho`. Se parar no meio, rode de novo: ele continua de onde parou.
+
+Precisa de `ffmpeg` e `ffprobe` (ou das variáveis `FFMPEG` e `FFPROBE` com o caminho) e Python 3. Os vídeos das pessoas nunca vão para o git.
+
+## plano.json
+
+```json
+{
+  "pasta": "videos",
+  "formato": "9:16",
+  "fps": 30,
+  "cor": 0.6,
+  "abertura": 0.8,
+  "encerramento": 1.2,
+  "musica": {"arquivo": "musica.mp3", "inicio": 12.5, "volume": 1},
+  "som_ambiente": 0.15,
+  "trechos": [
+    {"arquivo": "a.mov", "inicio": 3.2, "duracao": 3, "zoom": 0.05, "transicao": "dissolver"},
+    {"arquivo": "b.mov", "inicio": 10, "duracao": 1.2, "foco": [0.4, 0.5], "velocidade": 0.5}
+  ]
+}
+```
+
+Só `trechos` é obrigatório. Em cada trecho:
+- `inicio`: segundo no original. `duracao`: segundos **no reel** (a 0.5x, usa metade disso do original).
+- `velocidade`: 0.5 = câmera lenta. Só fica lisa se o original tiver 60 fps.
+- `zoom`: 0.03 a 0.06 aproxima devagar; negativo afasta.
+- `foco`: [x, y] de 0 a 1, para onde o corte vertical olha quando o original é horizontal.
+- `encaixe`: `"inteiro"` mostra o quadro todo sobre fundo desfocado. Só quando cortar perderia alguém.
+- `luz` (1 = normal, 1.1 clareia), `calor` (-1 a 1), `cor` (0 a 1): igualam um trecho aos vizinhos.
+- `som`: volume do som original daquele trecho, por exemplo uma risada ou o momento da revelação.
+- `transicao` para o próximo: `corte` (padrão), `dissolver`, `escuro`, `claro`, `chicote`. `transicao_dur` muda a duração.
+
+`resolucao` (1080, 1440 ou 2160, lado menor) força o tamanho; sem ela, segue o melhor original usado. `grao` vai de 0 a 6 (padrão 3).
+
+## Música
+
+Sem arquivo de música, entregue com o som ambiente e avise que a música pode ser posta no próprio Instagram. Não baixe música protegida. Com arquivo, posicione os cortes nas batidas.

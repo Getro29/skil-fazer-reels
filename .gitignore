@@ -1,0 +1,12 @@
+# material dos clientes nunca vai para o git
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.MP4
+*.MOV
+*.mp3
+*.wav
+*.m4a
+trabalho/
+__pycache__/
