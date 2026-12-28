@@ -106,6 +106,8 @@ def main():
             erro(f"trecho {i + 1} ({c['arquivo']}) passa do fim do video ({info['duracao']}s)")
         if info["fps"] * vel < fps * 0.95 and vel < 1:
             print(f"aviso: trecho {i + 1} a {vel}x repete quadros ({info['fps']}fps); camera lenta lisa pede 60fps")
+        if c.get("passagem") and (c.get("transicao", "corte") != "corte" or i == len(cs) - 1):
+            erro(f"trecho {i + 1}: passagem pede corte seco e um trecho depois")
         nome = c.get("transicao", "corte") if i < len(cs) - 1 else "corte"
         if nome not in TRANSICOES:
             erro(f"transicao '{nome}' nao existe; use {', '.join(TRANSICOES)}")
@@ -146,6 +148,21 @@ def main():
             tmp.replace(alvo)
         pecas.append(alvo)
 
+    def camada(padrao):
+        """Quadros PNG transparentes viram um arquivo so: opaco e transparente misturados fazem o ffmpeg perder um quadro."""
+        padrao = pasta / padrao
+        quadros = sorted(padrao.parent.glob("*.png"))
+        if not quadros:
+            erro(f"nao achei PNG em {padrao.parent}")
+        marca = hashlib.sha1(repr([W, H, fps, [(str(q), q.stat().st_mtime_ns) for q in quadros]]).encode()).hexdigest()[:12]
+        alvo = trab / f"camada-{marca}.mkv"
+        if not alvo.exists():
+            tmp = trab / "camada.mkv"
+            rodar(["-framerate", fps, "-i", padrao, "-vf",
+                   f"scale={W}:{H}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuva420p", "-c:v", "ffv1", tmp])
+            tmp.replace(alvo)
+        return alvo, len(quadros)
+
     abre, fecha = round(plano.get("abertura", 0) * fps), round(plano.get("encerramento", 0) * fps)
     for i, c in enumerate(cs):
         info = infos[c["arquivo"]]
@@ -155,23 +172,20 @@ def main():
             f += f",fade=in:0:{min(abre, n)}"
         if i == len(cs) - 1 and fecha:
             f += f",fade=out:{max(0, n - fecha)}:{min(fecha, n)}"
-        extra, graf = [], f"[0:v]{f}[v]"
-        if c.get("sobrepor"):  # quadros PNG transparentes por cima (abertura animada)
-            # converte antes para um formato unico: PNG opaco e transparente misturados fazem o ffmpeg perder um quadro
-            padrao = pasta / c["sobrepor"]
-            quadros = sorted(padrao.parent.glob("*.png"))
-            if not quadros:
-                erro(f"nao achei PNG em {padrao.parent}")
-            marca = hashlib.sha1(repr([W, H, fps, [(q.name, q.stat().st_mtime_ns) for q in quadros]]).encode()).hexdigest()[:12]
-            camada = trab / f"camada-{marca}.mkv"
-            if not camada.exists():
-                tmp = trab / "camada.mkv"
-                rodar(["-framerate", fps, "-i", padrao, "-vf",
-                       f"scale={W}:{H}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuva420p", "-c:v", "ffv1", tmp])
-                tmp.replace(camada)
-            extra = ["-i", camada]
-            graf = (f"[0:v]{f}[z];"
-                    "[z][1:v]overlay=eof_action=pass:format=yuv420,format=yuv420p[v]")
+        extra, graf, fim = [], f"[0:v]{f}[z0];", 0
+        camadas = [(camada(c["sobrepor"]), 0, 0)] if c.get("sobrepor") else []
+        if i and cs[i - 1].get("passagem"):  # segunda metade da passagem, no comeco deste trecho
+            arq, qtd = camada(cs[i - 1]["passagem"])
+            camadas.append(((arq, qtd), qtd // 2, 0))
+        if c.get("passagem"):  # primeira metade, no fim deste trecho
+            arq, qtd = camada(c["passagem"])
+            camadas.append(((arq, qtd // 2), 0, n - qtd // 2))
+        for (arq, ate), de, em in camadas:
+            extra += ["-i", arq]
+            fim += 1
+            graf += (f"[{fim}:v]trim=start_frame={de}:end_frame={ate},setpts=PTS-STARTPTS+{em}/{fps}/TB[o{fim}];"
+                     f"[z{fim - 1}][o{fim}]overlay=eof_action=pass:format=yuv420[z{fim}];")
+        graf += f"[z{fim}]format=yuv420p[v]"
         peca([*entrada(c, c["_e"], n), *extra, "-filter_complex", graf, "-map", "[v]"], n)
         t = c["_t"]
         if t:

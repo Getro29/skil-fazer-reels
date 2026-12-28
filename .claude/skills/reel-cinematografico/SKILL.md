@@ -66,4 +66,8 @@ Sem arquivo de música, entregue com o som ambiente e avise que a música pode s
 2. No primeiro trecho do plano use `"sobrepor": "PASTA/%04d.png"` e `"atraso": 2.6`, que segura o primeiro quadro enquanto o cartão cobre a tela. A `duracao` inclui o atraso.
 3. `x`, `y` e `giro` levam o desenho até cobrir o objeto real, para a troca parecer uma transformação. Confira quadro a quadro: desalinhado vira fantasma, e quadro vazio vira piscada.
 
+### Passagem divertida (tecido xadrez e ursinho)
+
+`node gerar.mjs PASTA2 2 24 "" passagem.html` gera 28 quadros. No trecho que sai, use `"passagem": "PASTA2/%04d.png"`: o tecido cobre a tela e o corte acontece escondido no meio. Use uma vez, no ponto mais alegre, em trechos de pelo menos 1,5 s; repetida, perde a graça.
+
 Evite dois trechos seguidos do mesmo objeto com enquadramento parecido: parece um pulo, não um corte.
