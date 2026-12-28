@@ -61,6 +61,8 @@ def cadeia(c, info, ini, n, W, H, fps, plano):
     s = f"setpts=PTS/{c.get('velocidade', 1)},fps={fps}:start_time=0,tpad=stop_mode=clone:stop_duration=1,trim=end_frame={n},"
     if info["hdr"]:
         s += HDR
+    if plano.get("limpeza", True):  # tira ruído leve e devolve nitidez, sem borrar movimento nem pele
+        s += "hqdn3d=2:1.5:4:3,cas=0.25,"
     cabe = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-ow)*{fx}:(ih-oh)*{fy}"
     if c.get("encaixe") == "inteiro":  # mostra o quadro todo sobre o próprio fundo desfocado
         s += (f"split[a][b];[a]scale={W // 8 * 2}:{H // 8 * 2}:force_original_aspect_ratio=increase,"
@@ -78,7 +80,7 @@ def cadeia(c, info, ini, n, W, H, fps, plano):
               f"x3=W*(1-{m}):y3=H*(1-{m}):interpolation=cubic:eval=frame,")
     if k:
         s += f"vignette=angle={.35 * k:.3f},"
-    g = plano.get("grao", 3)
+    g = plano.get("grao", 0)
     if g:
         s += f"noise=alls={g}:allf=t,"
     return s + f"settb=1/{fps},setpts=N"
