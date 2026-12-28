@@ -1,6 +1,6 @@
 ---
 name: reel-cinematografico
-description: Junta vários vídeos de um evento (chá de bebê, aniversário, casamento, viagem) em um único reel cinematográfico de até 2 minutos para Instagram, em 2K ou 4K, com cor de cinema, transições e sem legendas. Use quando pedirem reel, vídeo cinematográfico, "junta esses vídeos" ou edição de filmagens de evento.
+description: Junta vários vídeos de um evento (chá de bebê, chá revelação, aniversário, batizado, casamento, viagem) em um único reel cinematográfico de até 2 minutos para Instagram, em 2K ou 4K, com cor de cinema, transições feitas com a própria arte da festa (personagem, estampa, cores) e sem legendas. Use quando pedirem reel, vídeo cinematográfico, "junta esses vídeos" ou edição de filmagens de evento.
 ---
 
 # Reel cinematográfico
@@ -8,13 +8,13 @@ description: Junta vários vídeos de um evento (chá de bebê, aniversário, ca
 Regras fixas do dono da skill:
 - Um vídeo só, de no máximo 2 minutos. Não é preciso usar todos os vídeos: fica o que é bom.
 - Saída em 2K ou 4K. Só sai menor se os originais já forem menores.
-- Sem legendas e sem texto na tela.
+- Sem legendas e sem texto na tela, exceto título e nome na abertura quando a pessoa quiser.
 
 ## Passos
 
 1. **Analisar.** `python scripts/analisar.py PASTA SAIDA` gera `fichas.json` e uma folha de quadros por vídeo, com o tempo em segundos. Olhe todas as folhas.
 2. **Escolher.** Anote os melhores momentos de cada vídeo: gente emocionada, reações, detalhes (decoração, mesa, presentes, mãos), planos abertos do lugar. Descarte tremido, desfocado, dedo na lente e momentos constrangedores. Na dúvida sobre um trecho, extraia quadros mais próximos com ffmpeg.
-3. **Contar a história** e escrever o `plano.json`. Leia `referencias/ritmo-e-cor.md` antes.
+3. **Contar a história** e escrever o `plano.json`. Leia `referencias/ritmo-e-cor.md` antes. Se for festa com decoração, leia também `referencias/elementos-da-festa.md` e proponha usar o personagem, a estampa e as cores da festa na abertura e em uma transição.
 4. **Rascunho.** `python scripts/montar.py plano.json saida.mp4 --rascunho` (rápido, 540p). Tire uma folha de quadros do rascunho, confira cortes, rostos no enquadramento e pele, e mostre à pessoa.
 5. **Final** só depois da aprovação do rascunho: o mesmo comando sem `--rascunho`. Se parar no meio, rode de novo: ele continua de onde parou.
 
@@ -59,7 +59,7 @@ Sem arquivo de música, entregue com o som ambiente e avise que a música pode s
 
 ## Abertura animada (opcional)
 
-`modelos/abertura-ursinho/` traz um ursinho em PNG transparente e um cartão com título e nome que se abre em círculo e revela o primeiro vídeo. Só use texto na abertura se a pessoa pedir.
+`modelos/abertura-ursinho/` traz um ursinho em PNG transparente e um cartão com título e nome que se abre em círculo e revela o primeiro vídeo. Só use texto na abertura se a pessoa quiser. Para outro tema, veja `referencias/elementos-da-festa.md`.
 
 1. Veja onde está o objeto principal no primeiro quadro do vídeo (fração da tela) e gere os quadros:
    `node gerar.mjs PASTA 2 24 "nome=Fulano&x=.55&y=.36&giro=12"` (Node 22+ e Chrome; variável `CHROME` para outro caminho).
