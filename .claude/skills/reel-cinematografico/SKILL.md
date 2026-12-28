@@ -55,4 +55,4 @@ O rascunho 540p serve para conferir cortes. Para a pessoa julgar a imagem, gere 
 
 ## Música
 
-Sem arquivo de música, entregue com o som ambiente e avise que a música pode ser posta no próprio Instagram. Não baixe música protegida. Com arquivo, posicione os cortes nas batidas.
+Sem arquivo de música, entregue com o som ambiente e avise que a música pode ser posta no próprio Instagram. Não baixe música protegida. Com arquivo, posicione os cortes nas batidas. Se a música começar no meio, use `"entrada": 1.5` (segundos) para ela surgir aos poucos.

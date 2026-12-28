@@ -187,7 +187,8 @@ def main():
         j = len(marcas)
         ent += ["-ss", mus.get("inicio", 0), "-i", pasta / mus["arquivo"]]
         fil.append(f"[{j}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.4f},"
-                   f"afade=t=out:st={max(0, total - 2):.3f}:d=2,volume={mus.get('volume', 1)}[s{j}]")
+                   + (f"afade=t=in:d={mus['entrada']}," if mus.get("entrada") else "")
+                   + f"afade=t=out:st={max(0, total - 2):.3f}:d=2,volume={mus.get('volume', 1)}[s{j}]")
         marcas.append(f"[s{j}]")
     som = trab / "som.m4a"
     if marcas:
