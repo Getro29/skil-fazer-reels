@@ -56,6 +56,18 @@ Precisa de Node com Playwright, Python com `numpy` e `scipy`, e `ffmpeg` (ou `FF
 - **Área segura:** nada importante nos 200 px do topo, nos 340 px de baixo e nos 120 px da direita de baixo, que o Instagram cobre.
 - **Música:** a trilha é composta aqui, sem direitos de terceiros. Se a pessoa mandar uma música ou narração, salve como `trilha.wav` e ajuste os tempos a ela. Não baixe música protegida.
 
+## Produto real, a partir de uma foto
+
+É o melhor uso da skill: o vídeo abre com a foto de verdade e o produto sai dela em 3D, sem corte. Use `modelo-produto/` (exemplo feito com uma carta colecionável).
+
+1. **Foto:** a pessoa manda o arquivo original, nítido, com luz boa. Para chegar perto, peça uma segunda foto só do produto, de frente. Abaixo de 1000 px de largura do produto, não aproxime mais que 1,5 vez a largura da tela.
+2. **Recorte:** `python modelo-produto/recortar.py FOTO PASTA "cantos" LARGURA_MM ALTURA_MM` (precisa de `opencv-python-headless`) endireita o produto e acha a posição dele na foto. Vale para coisa plana: carta, capa, embalagem de frente, cardápio, quadro. Para objeto com volume, peça fotos de vários lados ou use o recorte só de frente, com pouco giro.
+3. **Camadas:** separe em PNG o que pode saltar (personagem, moldura, textos) e preencha o fundo atrás. `camadas-exemplo.py` mostra como foi na carta; os números são só dela.
+4. **Cena:** copie `index.html`, `cena.js` e `modelo/motor.js`; coloque `three.js` (`three.module.min.js` do pacote npm `three`, versão 0.170) e a fonte da marca em `f.woff2`. Em `cena.js`, a lista `K` guarda o caminho da câmera, e `monta()` guarda medidas e camadas.
+5. **Fundo e luz:** tire as cores do próprio produto. Reflexo discreto, que passa quando ele gira.
+
+Cuidados: não mostre o verso nem um lado que não foi fotografado; não esconda desgaste ou defeito de item à venda; diga na tela só o que está escrito no produto ou o que a pessoa contou. Marca e personagem de terceiros: lembre a pessoa de que uso em anúncio pode exigir autorização.
+
 ## Conferir e entregar
 
 1. Leia **todos** os avisos e olhe a folha de prova inteira: texto cortado, sobreposto ou sobre o celular, elemento sumido, meio de transição feio.

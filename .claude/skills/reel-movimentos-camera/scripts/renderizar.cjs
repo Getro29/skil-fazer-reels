@@ -4,7 +4,7 @@ let chromium;try{({chromium}=require('playwright'))}catch{console.error('Falta o
 const arg=process.argv.slice(2),pasta=path.resolve(arg[0]||'.'),tem=x=>arg.includes(x),FF=process.env.FFMPEG||'ffmpeg',FPS=30;
 const ff=a=>execFileSync(FF,['-v','error','-y',...a.map(String)],{stdio:['ignore','inherit','inherit']});
 (async()=>{
- const nav=await chromium.launch({args:['--allow-file-access-from-files'],...(process.env.CHROME?{executablePath:process.env.CHROME}:{})});
+ const nav=await chromium.launch({args:['--allow-file-access-from-files','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],...(process.env.CHROME?{executablePath:process.env.CHROME}:{})});
  const erros=new Set(),abre=async dsf=>{const p=await nav.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:dsf});
   p.on('pageerror',e=>erros.add(e.message));p.on('console',m=>m.type()=='error'&&erros.add(m.text()));p.on('requestfailed',r=>erros.add('nao carregou: '+r.url()));
   await p.goto(require('url').pathToFileURL(path.join(pasta,'index.html')).href);await p.evaluate(()=>window.pronto);return p};
