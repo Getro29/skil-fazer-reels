@@ -54,6 +54,7 @@ Precisa de Node com Playwright, Python com `numpy` e `scipy`, e `ffmpeg` (ou `FF
 - **Cortes na batida:** a 120 bpm, use tempos múltiplos de 0,5 s.
 - **Vídeo dentro da cena:** extraia quadros em JPG e use `<img data-quadros="f/site" data-de="1" data-ate="120">`; o motor troca no ritmo da cena.
 - **Área segura:** nada importante nos 200 px do topo, nos 340 px de baixo e nos 120 px da direita de baixo, que o Instagram cobre.
+- **Som, pendente de melhora:** quem pediu a skill ouviu a `trilha.py` atual e reprovou os "apitos" (os sinos nos `acentos`, função `sino`, e as notas agudas de `corda`) e o clima de "música de elevador" (os acordes de `serra` com a sequência `AC`). Não entregue outro vídeo com esses sons. Até a trilha ser refeita, prefira uma música que a pessoa mande; sem ela, tire sinos, notas agudas e acordes e fique com bumbo, grave, sopros e impactos nos cortes, mais sons do próprio produto. Peça para a pessoa ouvir antes de finalizar.
 - **Música:** a trilha é composta aqui, sem direitos de terceiros. Se a pessoa mandar uma música ou narração, salve como `trilha.wav` e ajuste os tempos a ela. Não baixe música protegida.
 
 ## Produto real, a partir de uma foto
