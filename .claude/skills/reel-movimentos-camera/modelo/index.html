@@ -1,0 +1,47 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Modelo dos oito movimentos</title>
+<style>
+/* Marca inventada. Troque cores e fontes pelas da marca real (use @font-face com arquivo local). */
+:root{--fundo:#F3EBDD;--forte:#1F3B2D;--luz:#E9A93A;--texto:#1B1A17;--claro:#FBF7EF;--titulo:Georgia,"DejaVu Serif",serif;--corpo:Arial,"Liberation Sans",sans-serif}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:var(--forte)}
+.cena{position:absolute;inset:0;overflow:hidden;background:var(--fundo);color:var(--texto)}.cena.e{background:var(--forte);color:var(--claro)}
+.t{position:absolute;left:84px;right:84px;top:250px;font:400 136px/1.04 var(--titulo);letter-spacing:-.02em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.02em .04em .16em 0;margin-bottom:-.16em}.w>span{display:inline-block}
+.palco{position:absolute;left:0;right:0;top:640px;height:1280px}
+.tela{position:absolute;left:190px;top:40px;width:700px;height:1130px}
+.camada{position:absolute;left:0;right:0}
+.fundo{inset:0;background:var(--claro);border-radius:48px;border:10px solid var(--texto)}
+.topo{top:50px;left:50px;right:50px;height:80px;font:700 44px/80px var(--corpo);color:var(--forte)}
+.foto{top:160px;left:50px;right:50px;height:430px;border-radius:24px;background:var(--forte);overflow:hidden}
+.foto{border:6px solid var(--claro)}.foto svg{width:100%;height:100%}
+.frase{top:630px;left:50px;right:50px;font:400 74px/1.05 var(--titulo);color:var(--texto)}
+.botao{top:890px;left:50px;right:50px;height:130px;border-radius:65px;background:var(--luz);font:700 48px/130px var(--corpo);text-align:center;color:var(--texto)}
+.risco .camada{background:none!important;color:transparent!important;border:4px dashed var(--forte);border-radius:20px}.risco .fundo{background:var(--fundo)!important;border:6px solid var(--forte)}.risco svg{display:none}
+.cartao{position:absolute;left:170px;top:60px;width:740px;height:900px;border-radius:40px;display:grid;place-items:center;font:400 120px var(--titulo)}
+</style><body>
+<template id="site"><div class="camada fundo"></div><div class="camada topo">Aurora</div><div class="camada foto"><svg viewBox="0 0 600 430"><circle cx="300" cy="330" r="150" fill="#E9A93A"/><path d="M0 330Q150 270 300 320T600 300V430H0Z" fill="#F3EBDD"/></svg></div><div class="camada frase">Café torrado<br>hoje de manhã.</div><div class="camada botao">Pedir agora</div></template>
+
+<div id="c1" class="e"><div class="t">Seu café<br>tem site?</div><svg class="palco" viewBox="0 0 1080 1280" height="1280"><path d="M390 640V330A150 150 0 0 1 690 330V640Z" fill="#F3EBDD"/></svg></div>
+<div id="c2"><div class="t">Começa no rascunho.</div><div class="palco"><div class="tela"><div data-site style="position:absolute;inset:0"></div><div id="risco" class="risco" data-site style="position:absolute;inset:0"></div><div id="linha" style="position:absolute;left:-50px;right:-50px;height:12px;background:var(--luz);box-shadow:0 0 50px 20px #E9A93A99"></div></div></div></div>
+<div id="c3" class="e"><div class="t">Cada parte tem motivo.</div><div class="palco"><div class="tela" id="exp" data-site></div></div></div>
+<div id="c4"><div class="t" data-ate="12.3">O botão chama.</div><div class="tela" id="mac" data-site style="top:680px"></div></div>
+<div id="c5" class="e"><div class="t">Bonito de todo lado.</div><div class="palco"><div class="tela" id="orb" data-site></div></div></div>
+<div id="c6"><div class="t">Um pra cada<br>negócio.</div><div class="palco" id="chi"><div class="cartao" style="background:var(--forte);color:var(--claro)">Padaria</div><div class="cartao" style="background:var(--luz)">Oficina</div><div class="cartao" style="background:var(--texto);color:var(--claro)">Salão</div></div></div>
+<div id="c7" class="e"><div class="t">A ideia vira marca.</div><div class="palco"><div id="met" style="position:absolute;left:190px;top:120px;width:700px;height:700px"><svg viewBox="0 0 100 100" style="position:absolute;inset:0"><ellipse cx="50" cy="50" rx="27" ry="40" fill="#E9A93A"/></svg><svg viewBox="0 0 100 100" style="position:absolute;inset:0"><path d="M18 34H70V62A20 20 0 0 1 50 82H38A20 20 0 0 1 18 62ZM70 42H78A11 11 0 0 1 78 64H70V57H77A4 4 0 0 0 77 49H70Z" fill="#E9A93A"/></svg></div></div></div>
+<div id="c8"><div class="t" style="top:560px;text-align:center">Vamos fazer<br>o seu?</div><div id="cta" style="position:absolute;left:240px;top:980px;width:600px;height:140px;border-radius:70px;background:var(--forte);color:var(--claro);font:700 52px/140px var(--corpo);text-align:center">@suamarca</div></div>
+<script src="motor.js"></script><script>
+document.querySelectorAll('[data-site]').forEach(e=>e.append(document.getElementById('site').content.cloneNode(true)));
+const BPM=window.BPM=120,E=i=>document.getElementById(i);window.VIRADA=3;
+// de/ate em segundos, na batida. entra: corte, janela, porta, circulo, lado ou tunel
+preparar([
+ {id:'c1',de:0,ate:3},
+ // TUNEL: atravessa o vao da cena anterior. cy, w0 e h0 = centro e tamanho desse vao
+ {id:'c2',de:3,ate:6.5,entra:'tunel',cy:1045,w0:300,h0:470,dur:.8,acentos:[5],anima:t=>Mov.raiox(E('risco'),E('linha'),fase(t,4.6,5.6))},
+ // a explosao fecha antes da troca: o mesmo objeto precisa estar no mesmo lugar nas duas cenas
+ {id:'c3',de:6.5,ate:10,entra:'porta',acentos:[7.5],anima:t=>Mov.explosao(E('exp'),mola(fase(t,7.3,8.1))*(1-suave(fase(t,8.9,9.5))))},
+ {id:'c4',de:10,ate:14,entra:'janela',acentos:[13],anima:t=>Mov.macro(E('mac'),fase(t,12.3,13.6),{x:.5,y:.845,zoom:2.1,giro:-3})},
+ {id:'c5',de:14,ate:17.5,entra:'circulo',anima:(t,k)=>Mov.orbita(E('orb'),k,{graus:80})},
+ {id:'c6',de:17.5,ate:21,entra:'lado',acentos:[19,20],anima:t=>Mov.chicote([...E('chi').children],t,[19,20])},
+ {id:'c7',de:21,ate:24.5,entra:'porta',acentos:[23],anima:t=>Mov.metamorfose(E('met'),fase(t,22.4,23.2))},
+ {id:'c8',de:24.5,ate:29,entra:'circulo',anima:t=>{E('cta').style.transform=`scale(${sai(fase(t,25.5,25.9))*Mov.batida(t,BPM)})`}}
+]);
+</script></body></html>
