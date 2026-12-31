@@ -42,6 +42,42 @@ Atualizado em 31/12/2026. Este repositório é público: aqui não entram nomes 
 - Renderizar em 4 partes ao mesmo tempo e, nas correções, refazer só as partes que mudaram e juntar de novo.
 - Compressão com teto de 6 Mb/s: cerca de 100 MB para 4 min 20 s.
 
+## Edição de vídeo: aprendizados técnicos
+
+**Antes de editar**
+- Listar duração, tamanho, rotação e quadros por segundo de cada arquivo. Ver uma folha de imagens de cada vídeo antes de escolher trechos.
+- Fechar o roteiro com a pessoa antes de gerar: ordem, tempo total, música, textos.
+- Pedir o arquivo da música. Link de vídeo não serve como fonte de áudio.
+
+**Ritmo**
+- Achar as batidas da música e fazer cada corte cair em uma delas. Em 98 BPM, 4 batidas dão cerca de 2,5 s, bom para uma foto com legenda curta.
+- Texto precisa de tempo para ler: legenda curta 2,5 s; homenagem com versículo 13 s; evitar várias telas de texto seguidas.
+- Entradas e saídas suaves: fusão de 12 quadros entre cenas comuns e de 36 nas homenagens e no final.
+
+**Movimento em foto parada**
+- Zoom lento de 6 a 7% durante a cena, alternando aproximar e afastar.
+- Preparar a foto só um pouco maior que o quadro e mover em posição fracionada, para não tremer.
+- Fotos em grupo entram uma depois da outra, com 9 quadros de diferença.
+- Escolher o ponto de corte vertical de cada foto: o padrão a 38% da altura protege os rostos, mas conferir uma por uma.
+
+**Vídeos dentro da montagem**
+- Trecho curto demais: desacelerar para preencher a cena, em vez de congelar.
+- Vídeo em pé em tela deitada: usar em quadro grande ou ao lado de outra foto, nunca pequeno no centro.
+
+**Cor**
+- Marcar o vídeo final como BT.709. Sem isso, a cor muda de um aparelho para outro.
+- Material de iPhone: comparar com e sem conversão antes de decidir.
+
+**Som**
+- Duas músicas: a primeira abaixa em 4,7 s e a segunda entra perto do fim dessa descida. Limitar o pico para não estourar.
+- Se o tempo de uma cena final mudar, ajustar também a duração e a saída da música.
+- Sincronizar letra ou canto pelo trecho certo da gravação original: a batida pode bater e o trecho da letra estar errado.
+
+**Exportação**
+- H.264, 30 quadros por segundo, áudio AAC 320 kb/s e início rápido (`+faststart`) tocam em praticamente qualquer computador.
+- Dividir em partes que começam em cenas inteiras permite refazer só o que mudou. A fusão usa a cena anterior e a seguinte: se uma vizinha mudou, refazer as duas.
+- Arquivo grande demais para a nuvem: dividir em partes, conferir que a soma é idêntica ao original e guardar uma cópia leve para assistir.
+
 ## Regras que valem para todo trabalho
 
 - **Nunca adivinhar quem está na foto.** Um casal foi legendado por eliminação e estava errado. Se o nome não veio da pessoa, perguntar ou deixar sem legenda.
@@ -54,6 +90,6 @@ Atualizado em 31/12/2026. Este repositório é público: aqui não entram nomes 
 
 ## Limites encontrados
 
-- O conector do Google Drive só aceita arquivos pequenos (cerca de 7 MB). Vídeo final precisa ser baixado do chat e enviado ao Drive pela pessoa.
+- O conector do Google Drive só aceita arquivos pequenos (cerca de 7 MB). Vídeo final: a pessoa baixa e envia ao Drive, ou ele vai dividido em partes.
 - O computador da pessoa pode ficar inacessível quando a sessão troca de máquina. Não contar com ele para guardar o resultado.
 - O ambiente na nuvem é temporário: o que não está no git, no Drive ou baixado se perde.
