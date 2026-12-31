@@ -11,6 +11,10 @@ Atualizado em 31/12/2026. Este repositório é público: aqui não entram nomes 
 | Retrospectiva anual para projetor (16:9) | Entregue. Ainda não virou skill |
 | Reel de propaganda da Lumera | Pausado na versão 2 (48 s), aguardando aprovação |
 
+## Como retomar a retrospectiva em um chat novo
+
+No Drive de quem pediu, dentro da pasta da retrospectiva, a pasta "Material para editar" tem o pacote `material.zip` dividido em partes numeradas. Baixar todas com o conector, juntar na ordem (`cat material.zip.* > material.zip`), descompactar e seguir o `LEIA-ME.md`. O `restaurar.py` baixa as fotos e os vídeos originais; o `vid/roteiro.py` é onde se muda foto, nome e tempo. O pacote antigo, "Pacote dos projetos", serve só para o reel da Lumera.
+
 ## Próximos passos
 
 1. **Som da `reel-movimentos-camera`:** a trilha gerada por código foi reprovada pelos "apitos" (sinos e notas agudas) e pelo clima de "música de elevador" (acordes de fundo). O que fazer está no `SKILL.md` dela.
