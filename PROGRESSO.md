@@ -1,6 +1,6 @@
 # Progresso e aprendizados
 
-Atualizado em 31/12/2026. Este repositório é público: aqui não entram nomes de pessoas, fotos, vídeos nem músicas. Os detalhes de cada trabalho ficam no Drive de quem pediu.
+Atualizado em 01/01/2027. Este repositório é público: aqui não entram nomes de pessoas, fotos, vídeos nem músicas. Os detalhes de cada trabalho ficam no Drive de quem pediu.
 
 ## Onde cada coisa parou
 
@@ -9,17 +9,24 @@ Atualizado em 31/12/2026. Este repositório é público: aqui não entram nomes 
 | Skill `reel-cinematografico` (juntar filmagens de festa) | Pronta e usada em um chá de bebê |
 | Skill `reel-movimentos-camera` (propaganda animada) | Pronta. Falta refazer o som |
 | Retrospectiva anual para projetor (16:9) | Entregue. Ainda não virou skill |
+| Reel de identidade da Lotus TCG (neutro vira marca) | Rascunho de 23 s aprovado. Falta música e selfie de abertura. Ainda não virou skill |
 | Reel de propaganda da Lumera | Pausado na versão 2 (48 s), aguardando aprovação |
 
 ## Como retomar a retrospectiva em um chat novo
 
 No Drive de quem pediu, dentro da pasta da retrospectiva, a pasta "Material para editar" tem o pacote `material.zip` dividido em partes numeradas. Baixar todas com o conector, juntar na ordem (`cat material.zip.* > material.zip`), descompactar e seguir o `LEIA-ME.md`. O `restaurar.py` baixa as fotos e os vídeos originais; o `vid/roteiro.py` é onde se muda foto, nome e tempo. O pacote antigo, "Pacote dos projetos", serve só para o reel da Lumera.
 
+## Como retomar o reel da Lotus em um chat novo
+
+O pacote `lotus-reel-projeto.zip` (8,4 MB) tem as fotos, as letras, o código e um `LEIA-ME.md` com os comandos. O pacote foi testado do zero. Em 01/01/2027 ele, o vídeo (7,6 MB) e as imagens (18 MB) ainda não estavam no Drive, porque passam do limite do conector: procurar na pasta "Lotus TCG" e, se não estiverem lá, pedir os arquivos à pessoa.
+
 ## Próximos passos
 
 1. **Som da `reel-movimentos-camera`:** a trilha gerada por código foi reprovada pelos "apitos" (sinos e notas agudas) e pelo clima de "música de elevador" (acordes de fundo). O que fazer está no `SKILL.md` dela.
 2. **Reel da Lumera, versão 3:** usar os movimentos de câmera e trocar a trilha. O começo da primeira versão não ficou claro e havia momentos com texto demais. Só gerar 4K depois da versão final aprovada.
-3. **Se houver outra retrospectiva:** transformar o método abaixo em skill. O código está no pacote do projeto, no Drive.
+3. **Reel da Lotus:** receber a música (perto de 129 BPM encaixa direto), a selfie de abertura e a frase da tela. Comparar logo e rótulo com os arquivos originais, porque foram redesenhados pelas regras da marca. Trocar fachada e parede por fotos reais, se houver.
+4. **Skill "neutro vira marca":** transformar o método abaixo em skill, para repetir com outras marcas. O código está em `lotus-reel-projeto.zip` (ver "Como retomar o reel da Lotus").
+5. **Se houver outra retrospectiva:** transformar o método abaixo em skill. O código está no pacote do projeto, no Drive.
 
 ## Retrospectiva para projetor: o que funcionou
 
@@ -45,6 +52,30 @@ No Drive de quem pediu, dentro da pasta da retrospectiva, a pasta "Material para
 - Roteiro em um arquivo de dados, separado do motor que desenha os quadros. Trocar foto, nome ou tempo é mudar uma linha.
 - Renderizar em 4 partes ao mesmo tempo e, nas correções, refazer só as partes que mudaram e juntar de novo.
 - Compressão com teto de 6 Mb/s: cerca de 100 MB para 4 min 20 s.
+
+## Reel de identidade, "neutro vira marca": o que funcionou
+
+Referência: reel de designer apresentando a marca de um restaurante, 40 s, com o preço cobrado na tela como gancho.
+
+**Estrutura**
+- Gancho (selfie e frase), três cenas de ambiente, construção do logo, logo final, cores, aplicações, papelaria, versões do logo e encerramento parado.
+- Cada cena dura 4 batidas e o final dura 6. A 30 quadros por segundo, 1 batida = 14 quadros dá 128,6 BPM exatos. Doze cenas somam 23 s.
+- Pouco texto: só a marca e os códigos das cores. A história fica na legenda.
+
+**Imagens**
+- Gerar só a foto lisa, sem letras, e aplicar a marca por código. O par fica idêntico e o logo não sai deformado.
+- Aplicar com perspectiva, multiplicando pela luz da foto, para dobras e sombras aparecerem na marca.
+- O objeto precisa começar neutro de verdade. Camiseta e sacola que já nascem na cor da marca escondem a virada.
+- Para neutralizar o vermelho, separar por matiz e saturação, juntos. Só saturação pega pele na sombra e madeira. Avançar a máscara alguns pixels na borda, senão sobra contorno vermelho.
+
+**Animação**
+- Um mapa diz em que quadro cada pixel troca da imagem lisa para a da marca. O mesmo motor faz todos os efeitos, mudando só o mapa.
+- Tinta: borda ondulada e nítida. Borda borrada parece fusão comum.
+- Logo: contorno desenhado, depois preenchido; letras uma a uma.
+- A camada pintada não pode conter o logo, senão as letras aparecem como fantasma antes da hora.
+- O logo da camiseta sai da foto e vira a tela de construção: a melhor passagem do vídeo.
+- Deixar o neutro visível por uns 10 quadros depois da transição, antes de começar a pintar.
+- Conferir em tamanho grande o quadro neutro e o do meio da pintura: é onde os defeitos de recorte aparecem.
 
 ## Edição de vídeo: aprendizados técnicos
 
@@ -94,6 +125,8 @@ No Drive de quem pediu, dentro da pasta da retrospectiva, a pasta "Material para
 
 ## Limites encontrados
 
-- O conector do Google Drive só aceita arquivos pequenos (cerca de 7 MB). Vídeo final: a pessoa baixa e envia ao Drive, ou ele vai dividido em partes.
+- O conector do Google Drive só aceita arquivos pequenos (cerca de 7 MB por envio). Planejar o rascunho para caber nisso. Vídeo final: a pessoa baixa e envia ao Drive, ou ele vai dividido em partes.
 - O computador da pessoa pode ficar inacessível quando a sessão troca de máquina. Não contar com ele para guardar o resultado.
 - O ambiente na nuvem é temporário: o que não está no git, no Drive ou baixado se perde.
+- O Canva mostra só miniaturas das imagens geradas. Para ter em alta: colocar cada uma em uma página de um design, exportar em PNG e baixar de `export-download.canva.com` (já liberado no ambiente). Pedir até quatro imagens por vez; as seguintes falharam.
+- A transcrição de áudio não funciona aqui, porque o site do modelo está bloqueado. Reel do Instagram baixa com `yt-dlp`.
