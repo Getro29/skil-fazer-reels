@@ -18,14 +18,19 @@ No Drive de quem pediu, dentro da pasta da retrospectiva, a pasta "Material para
 
 ## Como retomar o reel da Lotus em um chat novo
 
-O pacote `lotus-reel-projeto.zip` (8,4 MB) tem as fotos, as letras, o código e um `LEIA-ME.md` com os comandos. O pacote foi testado do zero. Em 01/01/2027 ele, o vídeo (7,6 MB) e as imagens (18 MB) ainda não estavam no Drive, porque passam do limite do conector: procurar na pasta "Lotus TCG" e, se não estiverem lá, pedir os arquivos à pessoa.
+No Drive, pasta "Lotus TCG":
+- `lotus-reel-identidade.mp4`: o rascunho aprovado.
+- `lotus-reel-projeto-1de2.zip` e `-2de2.zip`: fotos, letras, código e `LEIA-ME.md`. Descompactar os dois na mesma pasta e seguir o `LEIA-ME.md`.
+- `lotus-reel-imagens-1de4.zip` a `-4de4.zip`: as 19 imagens em 1080x1920.
+
+Cada zip abre sozinho; não é preciso juntar as partes.
 
 ## Próximos passos
 
 1. **Som da `reel-movimentos-camera`:** a trilha gerada por código foi reprovada pelos "apitos" (sinos e notas agudas) e pelo clima de "música de elevador" (acordes de fundo). O que fazer está no `SKILL.md` dela.
 2. **Reel da Lumera, versão 3:** usar os movimentos de câmera e trocar a trilha. O começo da primeira versão não ficou claro e havia momentos com texto demais. Só gerar 4K depois da versão final aprovada.
 3. **Reel da Lotus:** receber a música (perto de 129 BPM encaixa direto), a selfie de abertura e a frase da tela. Comparar logo e rótulo com os arquivos originais, porque foram redesenhados pelas regras da marca. Trocar fachada e parede por fotos reais, se houver.
-4. **Skill "neutro vira marca":** transformar o método abaixo em skill, para repetir com outras marcas. O código está em `lotus-reel-projeto.zip` (ver "Como retomar o reel da Lotus").
+4. **Skill "neutro vira marca":** transformar o método abaixo em skill, para repetir com outras marcas. O código está em `lotus-reel-projeto` (ver "Como retomar o reel da Lotus").
 5. **Se houver outra retrospectiva:** transformar o método abaixo em skill. O código está no pacote do projeto, no Drive.
 
 ## Retrospectiva para projetor: o que funcionou
@@ -125,7 +130,7 @@ Referência: reel de designer apresentando a marca de um restaurante, 40 s, com 
 
 ## Limites encontrados
 
-- O conector do Google Drive só aceita arquivos pequenos (cerca de 7 MB por envio). Planejar o rascunho para caber nisso. Vídeo final: a pessoa baixa e envia ao Drive, ou ele vai dividido em partes.
+- O conector do Google Drive só aceita arquivos pequenos (cerca de 7 MB por envio). Planejar o rascunho para caber nisso e dividir o resto em zips que abrem sozinhos. Vídeo final: a pessoa baixa e envia ao Drive, ou ele vai dividido em partes.
 - O computador da pessoa pode ficar inacessível quando a sessão troca de máquina. Não contar com ele para guardar o resultado.
 - O ambiente na nuvem é temporário: o que não está no git, no Drive ou baixado se perde.
 - O Canva mostra só miniaturas das imagens geradas. Para ter em alta: colocar cada uma em uma página de um design, exportar em PNG e baixar de `export-download.canva.com` (já liberado no ambiente). Pedir até quatro imagens por vez; as seguintes falharam.
