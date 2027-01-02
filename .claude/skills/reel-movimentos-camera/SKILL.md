@@ -7,6 +7,8 @@ description: Cria reels de propaganda animados por código (1080x1920 ou 4K) com
 
 Transforma telas, fotos, logos e PDFs em um reel onde a câmera entra, gira e atravessa as coisas. Tudo é HTML desenhado quadro a quadro, com texto nítido e na fonte da marca.
 
+- Quando algo ficaria melhor em outra ferramenta (3D, como o Blender, ou geração de vídeo por IA), avise antes de fazer: diga qual ferramenta, o que melhora e qual é a alternativa daqui. O dono pretende assinar o Kling AI; até ele confirmar, não conte com ele.
+
 ## Antes de animar
 
 1. **Veja todo o material** em folhas de quadros e páginas. Se a marca tiver uma skill de identidade, leia e siga: cores, letras e voz vêm dela, não daqui.

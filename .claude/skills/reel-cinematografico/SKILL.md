@@ -1,14 +1,16 @@
 ---
 name: reel-cinematografico
-description: Junta vários vídeos de um evento (chá de bebê, chá revelação, aniversário, batizado, casamento, viagem) em um único reel cinematográfico de até 2 minutos para Instagram, em 2K ou 4K, com cor de cinema, transições feitas com a própria arte da festa (personagem, estampa, cores) e sem legendas. Use quando pedirem reel, vídeo cinematográfico, "junta esses vídeos" ou edição de filmagens de evento.
+description: Junta vários vídeos de um evento (chá de bebê, chá revelação, aniversário, batizado, casamento, viagem) em um único reel cinematográfico para Instagram (até 2 minutos; em casamento e viagem, a duração segue a música), em 2K ou 4K, com cor de cinema, transições feitas com a própria arte da festa (personagem, estampa, cores) e sem legendas. Use quando pedirem reel, vídeo cinematográfico, "junta esses vídeos" ou edição de filmagens de evento.
 ---
 
 # Reel cinematográfico
 
 Regras fixas do dono da skill:
-- Um vídeo só, de no máximo 2 minutos. Não é preciso usar todos os vídeos: fica o que é bom.
+- Um vídeo só, de no máximo 2 minutos. Exceção: em **casamento e viagem** a duração segue a música, então peça a música antes de montar o plano e meça com `ffprobe`. Se faltar material bom para a música inteira, avise e proponha um trecho dela, terminando em um fim de frase.
+- Não é preciso usar todos os vídeos: fica o que é bom.
 - Saída em 2K ou 4K. Só sai menor se os originais já forem menores.
 - Sem legendas e sem texto na tela, exceto título e nome na abertura quando a pessoa quiser.
+- Quando algo ficaria melhor em outra ferramenta (3D, como o Blender, ou geração de vídeo por IA), avise antes de fazer: diga qual ferramenta, o que melhora e qual é a alternativa daqui. O dono pretende assinar o Kling AI; até ele confirmar, não conte com ele.
 
 ## Passos
 
