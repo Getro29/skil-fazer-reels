@@ -118,8 +118,9 @@ def main():
         if c["_n"] - c["_e"] - c["_t"] < 1:
             erro(f"trecho {i + 1} e curto demais para as transicoes dele")
     total = sum(c["_n"] - c["_t"] for c in cs) / fps
-    if total > LIMITE:
-        erro(f"reel com {total:.1f}s; o limite e {LIMITE:.0f}s")
+    limite = float(plano.get("limite", LIMITE))
+    if total > limite:
+        erro(f"reel com {total:.1f}s; o limite e {limite:.0f}s")
 
     W, H = tela(plano, infos.values(), rascunho)
     lado = min(W, H)

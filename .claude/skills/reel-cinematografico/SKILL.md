@@ -51,6 +51,8 @@ Só `trechos` é obrigatório. Em cada trecho:
 - `som`: volume do som original daquele trecho, por exemplo uma risada ou o momento da revelação.
 - `transicao` para o próximo: `corte` (padrão), `dissolver`, `escuro`, `claro`, `chicote`. `transicao_dur` muda a duração.
 
+`limite` (segundos, padrão 120): em casamento e viagem, ponha a duração da música.
+
 `resolucao` (1080, 1440 ou 2160, lado menor) força o tamanho; sem ela, segue o melhor original usado. `limpeza` (ligada por padrão) tira ruído leve e dá nitidez. `grao` imita película, de 0 a 6; o padrão é 0 porque parece defeito em vídeo de celular.
 
 O rascunho 540p serve para conferir cortes. Para a pessoa julgar a imagem, gere com `resolucao` 1080 e sem `--rascunho`.
