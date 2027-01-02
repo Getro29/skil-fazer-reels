@@ -4,9 +4,9 @@ Feed às segundas, quartas e sextas. 12 posts: 6 prontos e 6 para criar.
 
 ## Semana 1: quem é a Lumera
 
-1. **Seg 04/01 · Post único · PRONTO**
+1. **Seg 04/01 · Carrossel, 2 lâminas · PRONTO**
    - Tema: aparecer para o cliente certo
-   - Arquivo: `lumera-post-aparecer.png` (story: `lumera-story-aparecer.png`)
+   - Arquivos: `lumera-carrossel-aparecer-1.png` e `-2.png` (story: `lumera-story-aparecer.png`)
 2. **Qua 06/01 · Carrossel, 4 lâminas · CRIAR**
    - Tema: o que a Lumera faz
    - Título: "Seu negócio já é bom. Falta *aparecer.*"
